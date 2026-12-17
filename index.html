@@ -2347,6 +2347,17 @@ html[data-theme="light"] main#app.wrap{max-width:none!important;padding-top:24px
 }
 </style>
 
+
+<style id="jm-dashboard-top-action">
+html[data-theme="light"] .jm-top-new{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 17px;border:1px solid rgba(246,211,164,.55);border-radius:999px;background:linear-gradient(145deg,#d98d4d,#a95128);color:#fffaf1;font:800 .86rem Manrope,sans-serif;box-shadow:0 5px 15px rgba(85,47,24,.18);cursor:pointer}
+html[data-theme="light"] .jm-top-new span{font-size:1.3rem;line-height:1}
+html[data-theme="light"] .jm-top-new i{font-style:normal;font-size:.75rem;opacity:.9}
+html[data-theme="dark"] .jm-top-new{display:none}
+@media(max-width:760px){.jm-top-new{display:none!important}}
+</style>
+<script id="jm-dashboard-top-action-bind">
+document.getElementById("jmTopNew")?.addEventListener("click",()=>document.getElementById("fab")?.click());
+</script>
 </head>
 <body>
 
@@ -2387,6 +2398,7 @@ html[data-theme="light"] main#app.wrap{max-width:none!important;padding-top:24px
     <label class="jm-global-search" for="jmGlobalSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="jmGlobalSearch" type="search" placeholder="Buscar lead por nome, telefone ou interesse…" autocomplete="off"><kbd>Ctrl K</kbd></label>
   </div>
   <div class="jm-workbar-right">
+    <button class="jm-top-new" id="jmTopNew" type="button"><span>＋</span> Novo <i>⌄</i></button>
     <button class="jm-notification" id="jmNotification" type="button" aria-label="Abrir leads e retornos" title="Abrir leads e retornos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button>
     <span class="jm-date" id="jmToday"></span>
     <div class="jm-profile-chip" aria-label="Usuário conectado"><span>JM</span><b>João Matheus</b></div>
@@ -5123,7 +5135,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.s
     if(themeLabel)themeLabel.textContent=next==="dark"?"Tema claro":"Tema escuro";
     if(themeIcon)themeIcon.innerHTML=next==="dark"?sun:moon;
   }
-  let initial="dark";
+  let initial="light";
   try{const saved=localStorage.getItem("carteira-jm-theme");if(saved==="light"||saved==="dark")initial=saved}catch(_){}
   setTheme(initial);
   themeBtn?.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark"));
