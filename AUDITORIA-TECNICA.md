@@ -81,3 +81,79 @@ Não foram simulados resultados desses testes e nenhum dado real foi usado como 
 ## 8. Limites desta auditoria
 
 Esta etapa foi uma auditoria estática e de metadados/consultas somente leitura. Não foi pentest, não incluiu execução automatizada completa no navegador e não certifica ausência de vulnerabilidades. O ambiente de staging e as credenciais de teste ainda não foram criados.
+
+
+## 9. Auditoria estática da interface original — continuação da Etapa 1
+
+**Arquivo analisado:** `index.html`, preservado sem alterações nesta rodada. A leitura do arquivo confirma uma aplicação monolítica: estrutura HTML, estilos, renderização, regras de negócio, eventos e integrações ficam concentrados no mesmo documento.
+
+### 9.1 Navegação e módulos realmente implementados
+
+A navegação inicial contém Dashboard, Leads, Conversas, Scripts, Imóveis, Vendas, Campanhas e gastos e Estúdio IA. Durante a inicialização, o próprio JavaScript acrescenta Clientes, WhatsApp, Agenda e Relatórios. Configurações é acessada por um botão separado. Portanto, a navegação final é montada em mais de um ponto do arquivo, e não em uma única definição central.
+
+As telas identificadas no dispatcher de renderização são:
+- Dashboard (`painel`);
+- Leads (`leads`);
+- Clientes (`clientes`);
+- Conversas com IA (`ia_conversas`);
+- WhatsApp (`whatsapp`);
+- Scripts (`scripts`);
+- Imóveis (`imoveis`);
+- Vendas (`vendas`);
+- Campanhas e gastos (`gastos`);
+- Estúdio IA (`ia_estudio`);
+- Agenda (`agenda`);
+- Relatórios (`relatorios`);
+- Configurações (`ajustes`).
+
+A separação entre “Campanhas” e “Gastos” não corresponde a duas telas independentes no dispatcher: ambos aparecem sob a mesma view `gastos`. Essa distinção deverá ser considerada no redesenho, sem duplicar dados ou regras financeiras.
+
+### 9.2 Dependências e compartilhamento de dados entre módulos
+
+- Leads é a principal fonte de dados comerciais. A tela Clientes é derivada dos leads convertidos/marcados como clientes e das vendas; não há, no código examinado, uma coleção independente de clientes na persistência principal.
+- Agenda deriva visitas, próximos contatos e compromissos armazenados dentro dos registros de leads. A criação de compromisso exige associá-lo a um lead.
+- Relatórios calcula indicadores a partir de leads, vendas e imóveis.
+- Conversas com IA usa o cadastro do lead, seu histórico de mensagens/notas e o imóvel associado para compor o contexto enviado à função `crm-chat`.
+- Estúdio IA consulta os imóveis e mantém histórico/layout em estado próprio; suas rotinas de persistência precisam ser avaliadas separadamente do CRUD principal.
+- WhatsApp usa tabelas próprias (`whatsapp_conversations` e `whatsapp_messages`) e tem renderização/eventos próprios, fora do fluxo principal de coleções em `registros`.
+- Fotos dos imóveis usam `imovel_fotos` e o bucket `property-photos`, separados dos dados básicos do imóvel.
+
+Essas dependências mostram que alterações visuais não podem tratar cada tela como um produto isolado. Uma mudança no cadastro de lead pode repercutir em Clientes, Agenda, Conversas IA, WhatsApp, Dashboard e Relatórios.
+
+### 9.3 Persistência, cache e sincronização observados no código
+
+- A aplicação carrega as coleções principais de `registros` filtrando por `user_id = donoId`, paginando a consulta em blocos de até 1.000 linhas.
+- O cache local guarda leads, imóveis, gastos, vendas, configurações e scripts no navegador.
+- O Realtime acompanha alterações na tabela `registros`; as alterações recebidas atualizam o estado local e provocam nova renderização.
+- O contexto de equipe pode trocar `donoId` para o proprietário da equipe. O cache usa chave associada ao usuário/contexto, o que exige testes específicos ao alternar contas e membros.
+- WhatsApp, fotos e demais tabelas auxiliares não são cobertos pelo mesmo mecanismo simples de cache das coleções principais.
+
+Ponto de atenção: o carregamento principal chama a busca de dados e a assinatura Realtime após a entrada, e o tratamento de erro de sincronização mantém uma cópia local. A interface precisa distinguir claramente dados sincronizados, dados locais antigos e falha de conexão para evitar que o usuário interprete cache como confirmação de gravação no servidor.
+
+### 9.4 Backup e restauração — confirmação pelo código
+
+O backup baixável inclui leads, imóveis, gastos, vendas, config e scripts. Não inclui, nesse arquivo JSON, fotos/objetos do Storage, conversas e mensagens do WhatsApp, conversas da IA em tabelas auxiliares, autenticação, policies, funções Edge ou configuração do projeto.
+
+A restauração faz upsert em lotes de 200 registros e interrompe o processo quando um lote falha. Não há transação única abrangendo todos os lotes nem exclusão automática de registros ausentes no arquivo. Portanto, trata-se de importação/mesclagem parcial, não de restauração integral e exata do sistema. Não executar restauração experimental sobre dados reais.
+
+### 9.5 Pontos arquiteturais e de manutenção a tratar no redesenho
+
+1. **Arquivo monolítico:** grande concentração de CSS e JavaScript no `index.html` aumenta o risco de regressões e torna difícil localizar a origem de regras visuais conflitantes.
+2. **Navegação distribuída:** parte dos botões existe no HTML e parte é injetada pelo JavaScript. A navegação desktop e a navegação móvel precisam ser verificadas como um conjunto.
+3. **Estilos acumulados:** há diversos blocos de estilo adicionados ao longo do arquivo, inclusive correções específicas de módulos. Antes de consolidar CSS, mapear precedência e dependências para não remover correções funcionais.
+4. **Renderização por substituição do conteúdo:** o dispatcher recria o conteúdo de `#app` e depois registra eventos por seletores `data-*`. Cada módulo redesenhado deve preservar os contratos de eventos ou migrá-los de modo coordenado.
+5. **Modelos derivados:** Clientes, Agenda e Relatórios são parcialmente derivados de outras entidades. Não criar coleções duplicadas sem uma decisão explícita de arquitetura e migração.
+6. **Integrações desacopladas:** WhatsApp, galeria de fotos, IA e sincronização Meta têm estados e fluxos próprios. Precisam de auditoria individual e testes específicos.
+7. **Prévia demonstrativa embutida:** o próprio `index.html` contém lógica de dados demonstrativos ativada por arquivo local ou parâmetro `preview=1`. A exclusão dos dois arquivos de prévia não remove essa lógica interna; ela deve ser avaliada separadamente antes de qualquer limpeza, para não confundir modo demonstrativo com a aplicação original.
+
+### 9.6 Limitação da inspeção visual
+
+A leitura do código permite mapear módulos, componentes, navegação e comportamento previsto, mas não substitui a inspeção visual das 14 capturas de tela solicitadas no escopo. As capturas não estavam disponíveis nos arquivos pesquisáveis desta sessão. Assim, não foram feitas afirmações sobre detalhes visuais que dependam de observação direta das imagens. A comparação visual tela a tela permanece pendente até que os arquivos sejam disponibilizados novamente.
+
+### 9.7 Situação desta continuação
+
+- Os dois arquivos HTML de prévia foram removidos somente da branch de reestruturação.
+- O `index.html` original não foi alterado.
+- A `main` não foi modificada.
+- Nenhuma alteração foi aplicada ao Supabase ou a dados de produção.
+- Esta continuação permanece uma análise estática do código; não equivale a teste funcional em navegador.
