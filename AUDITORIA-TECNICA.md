@@ -178,3 +178,175 @@ Implicações para a Etapa 2:
 O código também mantém a preferência de tema claro/escuro em `localStorage`, com tema escuro como padrão, e guarda separadamente a preferência de recolher/expandir a navegação lateral. Essas preferências são locais ao navegador, não configurações sincronizadas na conta.
 
 **Limite:** a leitura estática confirma a estrutura e as regras responsivas implementadas, mas não comprova o resultado visual em larguras reais, orientação, teclado virtual ou dispositivos físicos. Esses testes continuam pendentes.
+
+## 11. Auditoria visual das 14 capturas recebidas — concluída
+
+**Material:** 14 capturas fornecidas pelo usuário em duas remessas (10 + 4). Duas capturas mostram rolagem complementar do Dashboard e duas mostram partes do Estúdio IA; não são telas independentes.
+
+### 11.1 Cobertura visual efetivamente recebida
+
+- Dashboard: 2 capturas (visão superior e continuação inferior).
+- Leads: 1.
+- Clientes: 1.
+- Conversas com IA: 1.
+- WhatsApp: 1.
+- Scripts: 1.
+- Imóveis: 1.
+- Vendas: 1.
+- Campanhas e gastos: 1.
+- Estúdio IA: 2 (parte superior e configurações inferiores).
+- Agenda: 1.
+- Relatórios: 1.
+
+Total: 14 capturas. A tela Configurações não foi incluída nas imagens; sua estrutura foi mapeada pelo código, mas sua avaliação visual permanece pendente. Não se deve declarar que as 14 capturas cobrem 14 módulos distintos.
+
+### 11.2 Achados por área
+
+**Dashboard**
+- A primeira dobra concentra saudação, filtros de período e quatro indicadores, mas o painel lateral do Estúdio IA compete por espaço com a visão comercial.
+- O funil e o gráfico de evolução têm espaço relevante, porém a leitura do funil depende de rótulos/contagens e o gráfico precisa deixar explícitos período e origem dos dados.
+- A continuação inferior apresenta agenda, imóveis em destaque e indicadores de meta, vendas, comissão e custo por lead. Esses blocos são úteis, mas aparecem como painéis paralelos; a futura reorganização deve priorizar ações pendentes e permitir chegar ao lead, imóvel ou campanha que originou cada indicador.
+- O estado “nenhum compromisso” é claro, mas precisa orientar para próximos retornos, não apenas oferecer botão genérico.
+
+**Leads**
+- Os filtros de temperatura, etapa, imóvel e ordenação são úteis.
+- Os cartões exibem temperatura, etapa, pontuação e atalhos de WhatsApp, script e abertura. Há risco de excesso de controles repetidos e baixa visibilidade da próxima ação/data de retorno.
+- A captura mostra 11 leads na coluna “Novo”, número que representa apenas o estado visual daquele momento, não regra fixa.
+- O redesenho deve priorizar responsável, último contato, próxima ação, prazo e vínculo com imóvel/campanha sem perder ações rápidas.
+
+**Clientes**
+- A tela explica que clientes são compradores com venda registrada ou leads convertidos e informa que cada pessoa aparece uma única vez.
+- O estado vazio e os indicadores são simples, mas o botão “Novo cliente” merece revisão arquitetural: a persistência principal não possui coleção independente de clientes; a experiência precisa evitar criar segundo cadastro desconectado do lead original.
+- A relação lead convertido → cliente → venda deve ser rastreável e sem duplicidade.
+
+**Conversas com IA**
+- A tela separa painel de seleção/atendimento e histórico da conversa, com instruções de uso.
+- O estado vazio ocupa grande área sem oferecer fila clara de leads que precisam de resposta.
+- A IA sugere respostas para envio manual; essa distinção deve continuar explícita. A experiência deve apresentar contexto do lead, imóvel, mensagens e notas sem prometer envio automático.
+
+**WhatsApp**
+- A interface em duas colunas facilita alternar conversas e acompanhar mensagens.
+- A captura mostra estados como “Aguardando corretor”, controles de retomar qualificação e pausar IA. Esses estados são críticos e devem ter nomenclatura e comportamento inequívocos.
+- Precisam ganhar prioridade: fila por urgência, mensagens não respondidas, transferência para atendimento humano, estado da IA e vínculo confiável com lead/imóvel.
+- A integração depende de tabelas e funções próprias; não pode ser tratada como mero componente visual do módulo Leads.
+
+**Scripts**
+- Categorias e contagem de scripts ajudam a localizar mensagens por etapa comercial.
+- Cartões com texto longo e botões Copiar/Editar podem ficar extensos; considerar busca, favoritos e associação contextual ao estágio do lead.
+- Variáveis como nome, imóvel, bairro, valor, visita e corretor devem ser validadas para evitar envio de texto com campos não preenchidos.
+
+**Imóveis**
+- Os cartões exibem status, código, preço, fotos, tipo/localização, investimento, leads e vendas.
+- A captura mostra cartões sem fotos cadastradas e outros com galeria. O estado sem foto deve ser distinguível sem dominar o cartão.
+- Indicadores de investimento/leads/vendas precisam abrir a origem detalhada e usar o mesmo critério temporal das campanhas e relatórios.
+- A integridade da galeria depende da tabela imovel_fotos e do bucket property-photos, não apenas do registro do imóvel.
+
+**Vendas**
+- Os indicadores de total vendido, comissão dos corretores e valores a receber são úteis, assim como a divisão de valores por corretor.
+- A tela está vazia na captura; não foi possível validar visualmente uma venda preenchida, edição, cancelamento ou recebimento parcial.
+- A regra de comissão exibida na interface precisa ser confirmada no código e tratada como configuração/regra de negócio, não inferida a partir da imagem.
+- A futura tela deve distinguir valor bruto, comissão prevista, comissão recebida, saldo a receber e situação do negócio.
+
+**Campanhas e gastos**
+- A captura mostra filtro temporal, estado de anúncios, sincronização Meta, tabela de gastos/leads/custo por lead e comparação de campanhas.
+- Campanhas e despesas manuais são conceitos diferentes, ainda que compartilhem hoje a view e parte da estrutura. A nova arquitetura deve oferecer áreas e filtros claros, preservando vínculo campanha → imóvel → leads → gastos → vendas.
+- A sincronização Meta precisa mostrar data/hora da última atualização e diferenciar dado importado de lançamento manual.
+- Métricas de custo por lead precisam explicitar numerador, denominador e período para evitar divergência com Dashboard/Relatórios.
+
+**Estúdio IA**
+- A tela reúne conversa, contexto do anúncio, seleção de imóvel, layout padrão e atalhos para formato/qualidade.
+- A parte inferior explica a direção criativa para fotos e textos, além do consumo de créditos da API. Essa informação de custo por uso deve permanecer transparente.
+- A escolha de proporção e qualidade precisa estar conectada ao resultado solicitado e não escondida em configurações distantes.
+- O layout padrão é salvo no navegador conforme a interface informa; pode não acompanhar o usuário em outro dispositivo. A decisão sobre persistência em nuvem deve ser tomada depois de avaliar custo e fluxo atual.
+- A área vazia de conversa/resultado ocupa grande espaço; a futura composição deve valorizar a prévia gerada e o histórico sem apagar o contexto do imóvel.
+
+**Agenda**
+- A tela informa que visitas e retornos são organizados a partir de compromissos registrados nos leads.
+- Indicadores de compromissos, visitas e follow-ups e filtros Hoje/Próximos 7 dias/Todos são uma boa base.
+- Como os compromissos são derivados dos leads, a edição e conclusão precisam atualizar o lead de origem e vice-versa. A agenda deve destacar atrasados e próximos retornos.
+
+**Relatórios**
+- A tela consolida aquisição, funil comercial e resultado financeiro.
+- Os indicadores de leads cadastrados, em atendimento e conversão são úteis, mas a captura apresenta 23 leads e 23 em atendimento; isso merece validação da definição de cada estágio para não sugerir conversão inexistente.
+- Funil e origem dos leads precisam permitir detalhamento até o registro/campanha de origem.
+- Indicadores financeiros (VGV, comissão, imóveis) aparecem abaixo da dobra; hierarquia e filtros devem permitir compreender período e critérios sem misturar estoque, vendas concluídas e valores previstos.
+
+### 11.3 Diagnóstico visual transversal
+
+1. O tema escuro com acentos dourados está aplicado de modo consistente na interface capturada; a próxima identidade visual deve partir de requisitos explícitos do usuário (preto e verde, contraste real e não apenas variações de verde), sem presumir que a paleta atual é a desejada.
+2. Há repetição de cartões, bordas, botões de ação e indicadores. A padronização de componentes deve reduzir variações, não apenas trocar cores.
+3. O espaço acima da dobra é disputado por cartões e painéis laterais. Em desktop, priorizar hierarquia e densidade; em celular, reorganizar conteúdo e ações sem simplesmente comprimir colunas.
+4. Estados vazios são frequentes nas capturas de Clientes, Conversas IA, Agenda e Vendas. Devem explicar o que falta, oferecer ação contextual e preservar a orientação do usuário.
+5. Indicadores se repetem entre Dashboard, Vendas, Campanhas e Relatórios. Precisam compartilhar fórmulas e critérios de período para não exibir números contraditórios.
+6. Ações críticas devem ter feedback de sucesso/erro e estado de sincronização; o rótulo “Sincronizado” não deve mascarar dados locais ou falha posterior.
+7. A barra lateral mostra grupos de navegação, mas a navegação longa exige rolagem. A futura arquitetura deve preservar acesso rápido aos módulos usados com frequência e manter o restante organizado.
+8. A análise das capturas é de desktop. A responsividade móvel continua dependente de inspeção/teste em viewport real; não se declara validada apenas pelo código.
+
+## 12. Arquitetura recomendada para a próxima etapa
+
+### 12.1 Fonte de verdade e relações
+
+- Leads permanece a entidade central de relacionamento e qualificação.
+- Clientes deve ser uma visão consolidada/estado derivado de leads convertidos e vendas, até que uma necessidade concreta justifique entidade própria.
+- Imóveis permanece entidade própria; fotos ficam em galeria auxiliar vinculada ao imóvel.
+- Vendas registra negócios concluídos e deve apontar para cliente/lead e imóvel, sem duplicar dados de contato.
+- Agenda organiza compromissos e retornos vinculados ao lead de origem.
+- WhatsApp conserva mensagens e estados próprios, com associação ao lead quando identificável.
+- Conversas IA usa o contexto comercial e o histórico, sem substituir o histórico original de WhatsApp.
+- Scripts são conteúdo reutilizável associado a etapas e contextos comerciais.
+- Campanhas registra desempenho/origem de aquisição; Gastos registra despesas. A ligação entre eles permite calcular custo por lead sem confundir importação Meta e lançamentos manuais.
+- Estúdio IA é ferramenta de produção; deve usar dados do imóvel como contexto, mas não alterar o cadastro imobiliário sem ação explícita.
+- Dashboard e Relatórios são camadas de leitura derivadas das mesmas fontes, com fórmulas compartilhadas.
+
+### 12.2 Ordem de prioridade recomendada
+
+**P0 — preservar operação e integridade**
+- Não alterar banco/Storage/Edge Functions sem cópia recuperável e teste.
+- Corrigir divergências entre métricas e estados de sincronização.
+- Garantir que cada ação comercial mantenha vínculo e histórico.
+- Revisar permissões privilegiadas e autenticação sem interromper os módulos Finance Hub/NEXO.
+
+**P1 — melhorar fluxo comercial**
+- Fila de atendimento com próximos passos, retornos atrasados e leads quentes sem retorno.
+- Detalhe do lead como ponto de ligação entre cadastro, imóvel, mensagens, scripts, agenda e histórico.
+- Clientes e vendas sem duplicação de contatos.
+- Agenda conectada às ações pendentes dos leads.
+
+**P2 — organizar análise e produtividade**
+- Separar a experiência de Campanhas e Gastos mantendo métricas e origem compartilhadas.
+- Padronizar métricas e filtros de período.
+- Melhorar navegação, estados vazios, busca, filtros e atalhos.
+- Estúdio IA com contexto, configurações e prévias mais claros.
+
+**P3 — refatoração técnica gradual**
+- Desacoplar o monólito por módulos/recursos somente depois de mapear contratos, IDs, eventos e dependências.
+- Manter o index.html original funcional durante a transição.
+- Executar regressão por módulo e em desktop/mobile antes de qualquer publicação.
+
+### 12.3 Escopo atual confirmado pelo usuário
+
+O CRM será usado pelo próprio usuário nesta fase. Não faz parte do escopo atual implementar SaaS multiempresa, cadastro de imobiliárias, planos, assinaturas, cobrança, onboarding de clientes ou isolamento multi-tenant comercial. Documentos anteriores que tratam de prontidão SaaS são apenas avaliação técnica histórica, não autorização para construir essas funções agora.
+
+### 12.4 Restrições de custo e segurança
+
+- Orçamento adicional: R$ 0,00. Não criar branches de banco pagas, projetos, upgrades, serviços ou assinaturas.
+- A única despesa admitida é o consumo da API de IA já integrada, dentro do uso atual.
+- Nenhuma mudança de produção, deploy, merge para main, migração estrutural ou alteração de secrets foi autorizada nesta etapa.
+- Não testar restauração/importação sobre dados reais.
+- Não remover índices, alterar SECURITY DEFINER, policies, bucket público ou configurações Auth sem análise de dependências, plano de reversão e autorização específica.
+
+## 13. Conclusão da Etapa 1
+
+A auditoria estática do código, a inspeção de metadados/consultas somente leitura do Supabase e a comparação visual das 14 capturas foram concluídas no escopo possível sem custos adicionais e sem alterar produção.
+
+**Conclusões:**
+- A interface tem base funcional ampla, mas carece de hierarquia de ações e integração visual entre módulos.
+- Leads é o eixo do fluxo comercial; Clientes, Agenda, Conversas, Dashboard e Relatórios dependem dele.
+- Campanhas e Gastos precisam de experiências distintas com dados conectados.
+- WhatsApp, fotos, IA e sincronização Meta são integrações próprias e exigem testes específicos.
+- Backup atual é parcial e não permite prometer restauração integral.
+- Existem alertas de segurança e desempenho que devem ser tratados de forma controlada, sem mudanças precipitadas.
+- A tela Configurações não foi visualmente capturada; sua análise visual fica registrada como pendência pontual.
+- Testes de navegador, responsividade em dispositivos reais, fluxos ponta a ponta, envio real de WhatsApp e restauração integral permanecem não executados.
+
+**Status:** Etapa 1 concluída como auditoria e arquitetura de referência. As limitações e testes pendentes ficam explícitos; isso não significa que a aplicação foi certificada ou que todas as integrações foram testadas. A Etapa 2 poderá começar após a aprovação do usuário, mantendo o escopo pessoal e o orçamento zero.
