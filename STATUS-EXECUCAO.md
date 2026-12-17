@@ -4,7 +4,7 @@ Atualizado em 17/12/2026.
 
 ## Resultado desta rodada
 
-- A branch `reestruturacao/auditoria-inicial` está 5 commits à frente de `main` e 0 atrás. A `main` permanece intacta.
+- A branch `reestruturacao/auditoria-inicial` está 6 commits à frente de `main` e 0 atrás. A `main` permanece intacta.
 - O projeto Supabase atual está ativo e saudável, no plano Free, região `us-west-2`, PostgreSQL 17.11.
 - Nenhuma alteração foi aplicada ao banco de produção nesta rodada.
 - Nenhuma Edge Function foi substituída e nenhum deploy foi realizado.
