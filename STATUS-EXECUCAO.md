@@ -4,7 +4,7 @@ Atualizado em 17/12/2026.
 
 ## Resultado desta rodada
 
-- A branch `reestruturacao/auditoria-inicial` está 6 commits à frente de `main` e 0 atrás. A `main` permanece intacta.
+- A branch `reestruturacao/auditoria-inicial` está 13 commits à frente de `main` e 0 atrás. A `main` permanece intacta.
 - O projeto Supabase atual está ativo e saudável, no plano Free, região `us-west-2`, PostgreSQL 17.11.
 - Nenhuma alteração foi aplicada ao banco de produção nesta rodada.
 - Nenhuma Edge Function foi substituída e nenhum deploy foi realizado.
@@ -72,3 +72,20 @@ Adicionar somente `organization_id` às tabelas não resolve o isolamento. É ne
 Para testar migrations com segurança, é necessário aprovar a branch temporária cotada em US$ 0,01344/h (cerca de US$ 9,80 por 30 dias de uso contínuo). Para provar restauração real, também será necessário obter uma cópia exportável do banco e dos objetos do Storage; a branch isolada não substitui esse processo.
 
 Até que a cópia/restauração seja comprovada, não aplicar mudanças estruturais no banco atual.
+
+
+## Atualização de 17/12/2026 — fechamento da Etapa 1
+
+- As 14 capturas visuais foram recebidas e examinadas: Dashboard (2), Leads, Clientes, Conversas IA, WhatsApp, Scripts, Imóveis, Vendas, Campanhas e gastos, Estúdio IA (2), Agenda e Relatórios. Configurações não foi enviada como captura; a avaliação visual dessa tela permanece pendente.
+- A auditoria visual e de arquitetura foi incorporada ao capítulo 11 a 13 de AUDITORIA-TECNICA.md.
+- A branch de trabalho agora contém o registro da auditoria visual e continua isolada da main. Nenhum deploy, merge ou alteração em main foi realizado.
+- O código original index.html permanece sem alteração nesta rodada.
+- A consulta somente leitura confirmou os seguintes totais no banco conectado: registros — 23 leads, 6 imóveis, 34 gastos e 2 configurações; tabelas auxiliares — 2 fotos de imóveis, 96 conversas WhatsApp, 1.950 mensagens WhatsApp, 56 conversas NEXO IA, 158 mensagens NEXO IA, 2 vínculos de equipe e 148 linhas na tabela painel. Esses números são fotografia do momento da consulta e não devem ser tratados como métricas permanentes.
+- Foram listadas 10 Edge Functions ativas no projeto, incluindo CRM, WhatsApp, sincronização Meta, painel e recursos NEXO. A presença/estado ACTIVE não comprova execução ponta a ponta.
+- Os advisors atuais confirmam alertas: duas funções Finance Hub SECURITY DEFINER executáveis por anon/authenticated; função pode_acessar executável por authenticated; proteção contra senhas vazadas desativada; pg_net no schema public; duas foreign keys sem índice; cinco policies com avaliação repetida de auth; três índices WhatsApp sem uso estatístico observado. Nenhuma dessas configurações foi modificada.
+- A tela Configurações não foi capturada; responsividade em dispositivos reais, testes de navegador, CRUD ponta a ponta, WhatsApp real, upload/exclusão de fotos e restauração integral continuam pendentes.
+- A exportação JSON do CRM continua sendo backup parcial, não uma cópia completa do banco e Storage.
+- Escopo confirmado: uso pessoal do CRM nesta fase. SaaS multiempresa, imobiliárias externas, assinatura, cobrança e onboarding comercial não serão implementados.
+- Orçamento adicional permanece R$ 0,00. Nenhuma branch temporária paga, projeto novo, upgrade ou serviço foi contratado.
+
+**Conclusão:** Etapa 1 concluída como auditoria estática, visual (14 capturas) e arquitetura de referência, com limitações e testes pendentes explicitados. A próxima etapa é a definição da identidade visual, sem iniciar alterações na interface até autorização do usuário.
