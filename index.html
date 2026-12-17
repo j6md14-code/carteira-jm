@@ -2211,6 +2211,142 @@ html.jm-desktop-crm-mode,html.jm-desktop-crm-mode body{min-height:100%;overflow-
   #app .estudio-thread{min-height:270px!important;max-height:50vh!important}
 }
 </style>
+
+<style id="jm-dashboard-approved-reference">
+/* Dashboard Carteira JM — implementação da referência aprovada (somente apresentação do painel). */
+:root{--jm-green-950:#062b20;--jm-green-900:#073b2a;--jm-green-800:#0d5138;--jm-green-700:#176747;--jm-green-500:#27865c;--jm-copper:#ad592d;--jm-cream:#f5f1e8}
+html[data-theme="light"] body{background:linear-gradient(135deg,#e8eee7 0%,#f7f5ef 52%,#e9eee7 100%)!important}
+html[data-theme="light"] header.top{background:linear-gradient(180deg,rgba(6,48,34,.96),rgba(7,37,28,.94))!important;border-right:1px solid rgba(215,236,220,.22)!important;box-shadow:8px 0 30px rgba(5,35,25,.12)!important}
+html[data-theme="light"] header.top .brand h1,html[data-theme="light"] header.top .brand .role{color:#fff!important}
+html[data-theme="light"] header.top .brand .role{color:#e8c99a!important}
+html[data-theme="light"] header.top .brand .sync{color:#e2eadf!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme="light"] header.top nav.tabs .jm-nav-label{color:#b8d0c1!important;border-color:rgba(255,255,255,.16)!important}
+html[data-theme="light"] header.top nav.tabs .tab{color:#e9f2eb!important}
+html[data-theme="light"] header.top nav.tabs .tab svg{color:currentColor!important}
+html[data-theme="light"] header.top nav.tabs .tab[aria-current="page"]{background:linear-gradient(110deg,#f5d8ad,#c9874d)!important;color:#173d2d!important;border-color:rgba(255,236,207,.85)!important;box-shadow:0 5px 18px rgba(0,0,0,.18)!important}
+html[data-theme="light"] header.top .gear{color:#e8f0e9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme="light"] .jm-workbar{background:linear-gradient(110deg,rgba(5,48,34,.96),rgba(8,59,41,.90) 58%,rgba(6,42,31,.94))!important;border-color:rgba(226,241,228,.18)!important;box-shadow:0 8px 28px rgba(5,37,26,.14)!important;overflow:hidden!important}
+html[data-theme="light"] .jm-workbar:before{content:"";position:absolute;inset:-90px 8% -100px 38%;pointer-events:none;background:radial-gradient(ellipse at 35% 55%,rgba(237,207,154,.20),transparent 18%),radial-gradient(ellipse at 54% 15%,rgba(99,177,132,.35),transparent 35%),radial-gradient(ellipse at 75% 35%,rgba(25,116,77,.42),transparent 38%);filter:blur(10px);opacity:.95}
+html[data-theme="light"] .jm-workbar>*{position:relative;z-index:1}
+html[data-theme="light"] .jm-global-search{background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.30)!important;color:#f4f8f4!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+html[data-theme="light"] .jm-global-search input{color:#fff!important}
+html[data-theme="light"] .jm-global-search input::placeholder{color:rgba(255,255,255,.82)!important}
+html[data-theme="light"] .jm-global-search svg,html[data-theme="light"] .jm-notification,html[data-theme="light"] .jm-date,html[data-theme="light"] .jm-profile-chip b{color:#fff!important}
+html[data-theme="light"] .jm-profile-chip>span{background:linear-gradient(145deg,#f6d6a6,#b56a36)!important;color:#173b2b!important}
+html[data-theme="light"] .jm-rail-toggle{color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+html[data-theme="light"] main#app.wrap{max-width:none!important;padding-top:24px!important;padding-right:26px!important;padding-bottom:48px!important}
+#app .jm-home-welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 18px;padding:0 2px;color:#173b2c}
+#app .jm-home-welcome>div>span{display:block;color:#8d572e;font-size:.68rem;font-weight:850;letter-spacing:.16em;margin-bottom:7px}
+#app .jm-home-welcome h1{margin:0;font-size:clamp(1.7rem,2.5vw,2.25rem);line-height:1.08;letter-spacing:-.045em;font-weight:650;color:#183b2c}
+#app .jm-home-welcome h1 b{font-weight:850}
+#app .jm-home-welcome p{margin:6px 0 0;color:#52685b;font-size:.93rem}
+#app .jm-home-date{padding:10px 16px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(10,59,41,.78);color:#fff;font-size:.8rem;box-shadow:0 8px 22px rgba(11,52,37,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);white-space:nowrap}
+#app .jm-home-topgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr);gap:14px;margin-bottom:14px}
+#app .jm-home-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(205px,.75fr);min-height:210px;overflow:hidden;border:1px solid rgba(80,103,76,.18);border-radius:18px;background:#fffdf8;box-shadow:0 9px 24px rgba(41,55,37,.10);min-width:0}
+#app .jm-home-feature-photo{position:relative;display:flex;align-items:flex-end;min-height:210px;padding:18px;text-align:left;border:0;background-color:#234a38;background-image:linear-gradient(0deg,rgba(3,22,15,.78),transparent 62%);background-position:center;background-size:cover;color:#fff;cursor:pointer}
+#app .jm-home-feature-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,20,13,.76),transparent 68%);pointer-events:none}
+#app .jm-home-feature-label{position:absolute;left:16px;top:16px;padding:7px 11px;border-radius:99px;background:linear-gradient(120deg,#b96835,#8d421f);color:#fff;font-size:.7rem;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+#app .jm-home-feature-caption{position:relative;display:flex;flex-direction:column;gap:2px}
+#app .jm-home-feature-caption b{font-size:1rem;color:#fff}
+#app .jm-home-feature-caption small{font-size:.75rem;color:rgba(255,255,255,.86)}
+#app .jm-home-feature-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding:17px;background:linear-gradient(145deg,#fffefa,#f6f0e4);color:#242820}
+#app .jm-home-feature-info>strong{font-size:1.42rem;letter-spacing:-.035em;color:#161d17}
+#app .jm-home-feature-info>span{font-size:.83rem;color:#475449}
+#app .jm-home-feature-info .btn{margin-top:3px;background:linear-gradient(120deg,#155c3d,#063b29)!important;color:#fff!important;border-color:#1b6a48!important;box-shadow:0 4px 12px rgba(13,70,46,.18)}
+#app .jm-home-feature-empty{display:grid;place-items:center;min-height:210px;padding:22px;color:#56665a}
+#app .jm-home-statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app .jm-home-stat{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;column-gap:12px;min-width:0;padding:15px 16px;border:1px solid rgba(80,103,76,.16);border-radius:17px;background:rgba(255,255,255,.91);box-shadow:0 8px 20px rgba(41,55,37,.075)}
+#app .jm-home-stat-icon{grid-row:1/4;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f4ead9;color:#a85c30}
+#app .jm-home-stat-icon svg{width:23px;height:23px}
+#app .jm-home-stat-label{font-size:.74rem;color:#4d584f;font-weight:650}
+#app .jm-home-stat strong{font-size:1.43rem;line-height:1.18;letter-spacing:-.035em;color:#161d18;overflow-wrap:anywhere}
+#app .jm-home-stat small{font-size:.68rem;color:#7a8279}
+#app .jm-home-midgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(270px,.88fr);gap:13px;margin-bottom:14px}
+#app .jm-home-card{min-width:0;padding:16px;border:1px solid rgba(80,103,76,.16);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 9px 22px rgba(41,55,37,.075);color:#222a23}
+#app .jm-home-card>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#app .jm-home-card>header h2{margin:0;font-size:1.02rem;font-weight:850;letter-spacing:-.025em;color:#1d2b21}
+#app .jm-home-card>header>span{font-size:.7rem;color:#69766b}
+#app .jm-home-card>header button{border:0;background:transparent;color:#176442;font-size:.76rem;font-weight:800;white-space:nowrap;cursor:pointer}
+#app .jm-home-bigvalue{display:block;font-size:1.55rem;color:#17231a;letter-spacing:-.04em}
+#app .jm-home-trend>small{display:block;color:#667168;font-size:.7rem}
+#app .jm-home-sales-chart{width:100%;height:auto;margin-top:7px;overflow:visible}
+#app .jm-home-sales-chart text{fill:#5d695e;font-size:10px;font-weight:700}
+#app .jm-home-grid{stroke:#e8e7df;stroke-width:1}
+#app .jm-home-point{fill:#fff;background:#fff;stroke:#b45d2c;stroke-width:3}
+#app .jm-home-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:12px 0 18px}
+#app .jm-home-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:62px;padding:7px 3px;border-radius:8px;background:linear-gradient(145deg,#f6f0e5,#eee8dc);color:#4b5149;overflow:hidden}
+#app .jm-home-stage span{font-size:.62rem;font-weight:750;text-align:center;line-height:1.1}
+#app .jm-home-stage b{font-size:1.1rem;color:#17251b}
+#app .jm-home-stage i{position:absolute;left:0;bottom:0;height:4px;width:var(--stage-fill);background:#c17b42}
+#app .jm-home-stage-3{background:#f6e5d0}
+#app .jm-home-stage-5{background:#0d573b;color:#fff}
+#app .jm-home-stage-5 b,#app .jm-home-stage-5 span{color:#fff}
+#app .jm-home-pipeline-foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #e9e6dc;padding-top:12px}
+#app .jm-home-pipeline-foot>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+#app .jm-home-pipeline-foot>span+span{border-left:1px solid #e5e1d6;padding-left:13px}
+#app .jm-home-pipeline-foot b{font-size:1.18rem;color:#17251b;overflow-wrap:anywhere}
+#app .jm-home-pipeline-foot small{font-size:.7rem;color:#69746b}
+#app .jm-home-agenda-row{display:grid;grid-template-columns:5px 50px minmax(0,1fr);gap:9px;align-items:center;width:100%;padding:10px 0;border:0;border-bottom:1px solid #ece9e1;background:transparent;text-align:left;cursor:pointer;color:#202920}
+#app .jm-home-agenda-row:last-child{border-bottom:0}
+#app .jm-home-agenda-row>b{font-size:.76rem}
+#app .jm-home-agenda-row>span{font-size:.76rem;font-weight:800;line-height:1.3}
+#app .jm-home-agenda-row small{display:block;color:#69746b;font-size:.68rem;font-weight:500}
+#app .jm-home-agenda-mark{width:5px;height:34px;border-radius:9px;background:#176747}
+#app .jm-home-mark-orange{background:#c26b36}
+#app .jm-home-empty{padding:18px 6px;text-align:center;color:#758075;font-size:.78rem}
+#app .jm-home-bottomgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);gap:13px}
+#app .jm-home-property-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#app .jm-home-property{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0 0 10px;border:1px solid #e8e5dc;border-radius:13px;overflow:hidden;background:#fff;text-align:left;color:#202820;cursor:pointer;box-shadow:0 3px 10px rgba(38,49,36,.07)}
+#app .jm-home-property-image{height:110px;background:linear-gradient(135deg,#d8e1d4,#8ea38f);background-position:center;background-size:cover}
+#app .jm-home-property b,#app .jm-home-property strong,#app .jm-home-property small{margin:6px 10px 0}
+#app .jm-home-property b{font-size:.82rem;color:#17251b}
+#app .jm-home-property strong{font-size:1rem;color:#17251b}
+#app .jm-home-property small{font-size:.66rem;color:#667168}
+#app .jm-home-follow-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;padding:7px 0;border:0;border-bottom:1px solid #ece9e1;background:transparent;text-align:left;cursor:pointer;color:#202820}
+#app .jm-home-follow-row:last-child{border-bottom:0}
+#app .jm-home-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f1e1cb;color:#9d542d;font-size:.72rem;font-weight:850}
+#app .jm-home-follow-row b{display:block;font-size:.78rem}
+#app .jm-home-follow-row small{display:block;color:#69746b;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+#app .jm-home-follow-row time{font-size:.69rem;color:#647064;white-space:nowrap}
+@media(max-width:1180px){
+ #app .jm-home-topgrid{grid-template-columns:minmax(0,1fr)}
+ #app .jm-home-midgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .jm-home-agenda{grid-column:1/-1}
+}
+@media(max-width:900px){
+ #app .jm-home-midgrid{grid-template-columns:minmax(0,1fr)}
+ #app .jm-home-agenda{grid-column:auto}
+ #app .jm-home-bottomgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ html[data-theme="light"] main#app.wrap{padding:16px 12px calc(128px + var(--bot))!important}
+ #app .jm-home-welcome{display:block;margin-bottom:14px}
+ #app .jm-home-welcome h1{font-size:1.55rem}
+ #app .jm-home-date{display:inline-flex;margin-top:12px;font-size:.68rem;white-space:normal}
+ #app .jm-home-feature{grid-template-columns:minmax(0,1fr);min-height:0}
+ #app .jm-home-feature-photo{min-height:185px}
+ #app .jm-home-feature-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:13px}
+ #app .jm-home-feature-info>strong,#app .jm-home-feature-info .btn{grid-column:1/-1}
+ #app .jm-home-statgrid{gap:8px}
+ #app .jm-home-stat{grid-template-columns:34px minmax(0,1fr);padding:11px;gap:2px 8px}
+ #app .jm-home-stat-icon{width:32px;height:32px}
+ #app .jm-home-stat-icon svg{width:18px;height:18px}
+ #app .jm-home-stat-label{font-size:.65rem}
+ #app .jm-home-stat strong{font-size:1.05rem}
+ #app .jm-home-stat small{font-size:.59rem}
+ #app .jm-home-midgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+ #app .jm-home-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .jm-home-bottomgrid{grid-template-columns:minmax(0,1fr)}
+ #app .jm-home-property-grid{grid-template-columns:minmax(0,1fr)}
+ #app .jm-home-property-image{height:150px}
+ #app .jm-home-card{padding:14px;border-radius:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app .jm-home-stat,#app .jm-home-card,#app .jm-home-property{transition:transform .18s ease,box-shadow .18s ease}
+ #app .jm-home-stat:hover,#app .jm-home-property:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(41,55,37,.12)}
+}
+</style>
+
 </head>
 <body>
 
@@ -3301,97 +3437,93 @@ function vPainel(){
   const m=metricas(),t=hoje(),meta=Math.max(1,Number(state.config.metaVendas)||4);
   const hr=new Date().getHours(),sauda=hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
   const active=state.leads.filter(l=>ativo(l));
-  const proposalCount=m.leads.filter(l=>l.etapa==="proposta").length;
+  const available=[...state.imoveis].filter(i=>i.status!=="Vendido");
+  const proposalCount=active.filter(l=>l.etapa==="proposta").length;
   const pipelinePropertyIds=[...new Set(active.filter(l=>["visita_agendada","visitou","proposta"].includes(l.etapa)).map(l=>String(l.imovelId||"")).filter(Boolean))];
   const vgv=pipelinePropertyIds.reduce((sum,id)=>sum+(Number((state.imoveis.find(i=>String(i.id)===id)||{}).valor)||0),0);
-  const sales30=state.vendas.filter(v=>v.data&&diasDesde(v.data)>=0&&diasDesde(v.data)<30);
+  const salesMonth=state.vendas.filter(v=>v.data&&String(v.data).slice(0,7)===t.slice(0,7));
+  const salesMonthTotal=salesMonth.reduce((sum,v)=>sum+(Number(v.valor)||0),0);
   const salesPeriod=state.vendas.filter(v=>noPeriodo(v.data));
   const salesTotal=salesPeriod.reduce((sum,v)=>sum+(Number(v.valor)||0),0);
-  const commissionTotal=salesPeriod.reduce((sum,v)=>sum+(Number(comissao(v))||0),0);
-  const salesProgress=Math.min(100,Math.round(sales30.length/meta*100));
+  const ticket=salesMonth.length?salesMonthTotal/salesMonth.length:0;
   const fmt0=v=>brl0(Number(v)||0);
-
   const icon=(name)=>({
     users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5"/></svg>',
-    calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
-    handshake:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 4-4 4 1 2-2 4 1 4 4-4 5-4-2-3 2-4-2z"/><path d="m7 8 3-3 4 1 2 2M9 15l2 2M12 13l3 3M15 11l3 3"/></svg>',
-    chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V13h4v7M10 20V8h4v12M17 20V3h4v17"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>',
-    sparkle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
-    bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>',
-    target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
-    trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v6M8 21h8M9 18h6"/></svg>',
-    layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>'
+    layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>',
+    chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V13h4v7M10 20V8h4v12M17 20V3h4v17"/></svg>',
+    calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
+    users2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5"/></svg>',
+    coins:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v5c0 1.7 3.6 3 8 3 1.5 0 2.9-.2 4.1-.5M4 10v5c0 1.7 3.6 3 8 3 1.5 0 2.9-.2 4.1-.5M16 10c2.2.4 4 1.3 4 2.5v6c0 1.7-3.6 3-8 3-4.4 0-8-1.3-8-3"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   })[name]||'';
-  const stat=(name,label,value,detail)=>'<article class="jm-stat-card"><span class="jm-stat-icon">'+icon(name)+'</span><div class="jm-stat-copy"><strong>'+esc(String(value))+'</strong><span>'+esc(label)+'</span><small>'+esc(detail)+'</small></div></article>';
-
-  // Agenda: cada lead aparece uma única vez, mesmo que tenha retorno e visita registrados no mesmo dia.
+  const props=[...available].sort((a,b)=>(Number(b.destaque)||0)-(Number(a.destaque)||0)).slice(0,3);
+  const featured=props[0]||available[0]||null;
+  const photos=featured?(galeriaImoveisCache[String(featured.id)]||[]):[];
+  const featuredPhoto=photos[0]&&photos[0].url;
+  const featureMeta=[
+    featured&&featured.area?esc(featured.area)+" m²":"",
+    featured&&featured.quartos?esc(featured.quartos)+" dormitórios":"",
+    featured&&featured.vagas?esc(featured.vagas)+" vagas":"",
+    featured&&featured.condominio?esc(featured.condominio):""
+  ].filter(Boolean);
+  const propertyHero=featured?'<button type="button" class="jm-home-feature-photo" data-edit-imovel="'+esc(featured.id)+'" style="'+(featuredPhoto?'background-image:url(&quot;'+esc(featuredPhoto)+'&quot;)':'')+'"><span class="jm-home-feature-label">★ Destaque da carteira</span><span class="jm-home-feature-caption"><b>'+esc(featured.titulo||"Imóvel em destaque")+'</b><small>'+esc([featured.bairro,featured.cidade].filter(Boolean).join(" · ")||"Confira os detalhes do imóvel")+'</small></span></button><div class="jm-home-feature-info"><strong>'+fmt0(featured.valor)+'</strong>'+(featureMeta.length?featureMeta.map(x=>'<span>'+x+'</span>').join(""):'<span>Imóvel cadastrado na carteira</span>')+'<button type="button" class="btn primary sm" data-edit-imovel="'+esc(featured.id)+'">Ver detalhes '+icon("arrow")+'</button></div>':'<div class="jm-home-feature-empty">Cadastre um imóvel para destacar sua carteira.</div>';
+  const stats=[
+    ["users","Leads ativos",active.length,"Na carteira atual"],
+    ["home","Imóveis ativos",available.length,"Disponíveis para negociação"],
+    ["layers","VGV em negociação",fmt0(vgv),"Valor dos imóveis vinculados"],
+    ["chart","Vendas no mês",fmt0(salesMonthTotal),salesMonth.length+" negócio(s) concluído(s)"]
+  ];
+  const statHtml=stats.map((x,i)=>'<article class="jm-home-stat"><span class="jm-home-stat-icon">'+icon(x[0])+'</span><span class="jm-home-stat-label">'+x[1]+'</span><strong>'+x[2]+'</strong><small>'+x[3]+'</small></article>').join("");
+  const stages=[
+    ["Novo",state.leads.filter(l=>l.etapa==="novo").length],
+    ["Qualificação",state.leads.filter(l=>["qualificando","qualificado"].includes(l.etapa)).length],
+    ["Visita",state.leads.filter(l=>["visita_agendada","visitou"].includes(l.etapa)).length],
+    ["Proposta",state.leads.filter(l=>l.etapa==="proposta").length],
+    ["Negociação",state.leads.filter(l=>l.etapa==="proposta"||l.etapa==="visita_agendada").length],
+    ["Fechamento",state.leads.filter(l=>l.etapa==="fechado").length]
+  ];
+  const stageMax=Math.max(1,...stages.map(x=>x[1]));
+  const funnelHtml=stages.map((x,i)=>'<div class="jm-home-stage jm-home-stage-'+i+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><i style="--stage-fill:'+Math.max(5,Math.round(x[1]/stageMax*100))+'%"></i></div>').join("");
+  const monthLabels=[];
+  const baseMonth=new Date();baseMonth.setDate(1);baseMonth.setHours(0,0,0,0);
+  for(let offset=5;offset>=0;offset--){
+    const d=new Date(baseMonth);d.setMonth(d.getMonth()-offset);
+    const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+    const label=d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","");
+    const total=state.vendas.filter(v=>String(v.data||"").slice(0,7)===key).reduce((sum,v)=>sum+(Number(v.valor)||0),0);
+    monthLabels.push({key,label,total});
+  }
+  const chartMax=Math.max(1,...monthLabels.map(x=>x.total));
+  const chartPoints=monthLabels.map((x,i)=>({x:18+i*76,y:104-(x.total/chartMax)*76,total:x.total,label:x.label}));
+  const chartPath=chartPoints.map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ");
+  const chartArea=chartPath+" L "+chartPoints[5].x+" 116 L "+chartPoints[0].x+" 116 Z";
+  const chartHtml='<svg class="jm-home-sales-chart" viewBox="0 0 420 142" role="img" aria-label="Evolução do valor de vendas nos últimos seis meses"><defs><linearGradient id="jmHomeArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7654" stop-opacity=".35"/><stop offset="1" stop-color="#2b7654" stop-opacity=".02"/></linearGradient></defs>'+[28,56,84,112].map(y=>'<line x1="8" x2="410" y1="'+y+'" y2="'+y+'" class="jm-home-grid"/>').join("")+'<path d="'+chartArea+'" fill="url(#jmHomeArea)"/><path d="'+chartPath+'" fill="none" stroke="#b45d2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+chartPoints.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" class="jm-home-point"><title>'+p.label+": "+fmt0(p.total)+'</title></circle><text x="'+p.x+'" y="136" text-anchor="middle">'+p.label+'</text>').join("")+'</svg>';
   const agendaMap=new Map();
   state.leads.filter(l=>l.visita&&String(l.visita).slice(0,10)===t&&ativo(l)).forEach(l=>agendaMap.set(String(l.id),{lead:l,type:"Visita",time:String(l.visita).slice(11,16)||"A confirmar",sort:String(l.visita)}));
   state.leads.filter(ativoOuFrio).forEach(l=>{
     const ci=cadInfo(l),due=ci&&!ci.fim?ci.due:l.proximoContato;
-    if(due&&due<=t&&!agendaMap.has(String(l.id)))agendaMap.set(String(l.id),{lead:l,type:due<t?"Retorno atrasado":"Follow-up",time:due<t?"Atrasado":"Retorno",sort:String(due)});
+    if(due&&due<=t&&!agendaMap.has(String(l.id)))agendaMap.set(String(l.id),{lead:l,type:due<t?"Retorno atrasado":"Follow-up",time:due<t?"Atrasado":"Hoje",sort:String(due)});
   });
-  const agenda=[...agendaMap.values()].sort((a,b)=>a.sort.localeCompare(b.sort)).slice(0,4);
-
-  // Funnel uses the current filtered period and the lead's current commercial stage.
-  const stageCounts=[
-    ["Novo contato",m.leads.filter(l=>l.etapa==="novo").length],
-    ["Em atendimento",m.leads.filter(l=>["qualificando","qualificado"].includes(l.etapa)).length],
-    ["Visita",m.leads.filter(l=>["visita_agendada","visitou"].includes(l.etapa)).length],
-    ["Proposta",proposalCount],
-    ["Fechamento",m.leads.filter(l=>l.etapa==="fechado").length]
-  ];
-  const maxStage=Math.max(1,...stageCounts.map(x=>x[1]));
-  const funnelWidths=[100,82,65,48,30];
-  const funnel='<div class="jm-funnel-layout"><div class="jm-funnel-shapes" role="img" aria-label="Funil de vendas com cinco etapas, da maior para a menor: novo contato, em atendimento, visita, proposta e fechamento"><div class="jm-funnel-shapes-inner">'+stageCounts.map((x,i)=>'<div aria-hidden="true" class="jm-funnel-shape jm-funnel-'+i+'" style="--funnel-width:'+funnelWidths[i]+'%"></div>').join('')+'</div></div><div class="jm-funnel-legend">'+stageCounts.map((x,i)=>'<div class="jm-funnel-row"><i class="jm-funnel-dot jm-funnel-dot-'+i+'"></i><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></div>').join('')+'</div></div>';
-
-  // Six-month trend calculated from actual lead entry dates.
-  const monthBuckets=[];
-  const baseMonth=new Date();baseMonth.setDate(1);baseMonth.setHours(0,0,0,0);
-  for(let offset=5;offset>=0;offset--){
-    const d=new Date(baseMonth);d.setMonth(d.getMonth()-offset);
-    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-    const label=d.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
-    const count=state.leads.filter(l=>String(l.entrada||l.criadoEm||'').slice(0,7)===key).length;
-    monthBuckets.push({key,label,count});
-  }
-  const chartMax=Math.max(5,...monthBuckets.map(x=>x.count));
-  const pts=monthBuckets.map((x,i)=>({x:30+i*96,y:126-(x.count/chartMax)*92,count:x.count,label:x.label}));
-  const line=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
-  const area=line+' L '+pts[pts.length-1].x+' 138 L '+pts[0].x+' 138 Z';
-  const chart='<svg class="jm-leads-chart" viewBox="0 0 520 172" role="img" aria-label="Evolução mensal de leads">'+
-    '<defs><linearGradient id="jmLeadArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E9B949" stop-opacity=".38"/><stop offset="100%" stop-color="#E9B949" stop-opacity=".02"/></linearGradient><linearGradient id="jmLeadLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B98227"/><stop offset="55%" stop-color="#FFD36B"/><stop offset="100%" stop-color="#D99B2B"/></linearGradient></defs>'+ 
-    [34,64,94,124].map(y=>'<line x1="20" x2="500" y1="'+y+'" y2="'+y+'" class="jm-chart-gridline"/>').join('')+
-    '<path d="'+area+'" fill="url(#jmLeadArea)"/><path d="'+line+'" fill="none" stroke="url(#jmLeadLine)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-    pts.map((p,i)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(i===5?5.5:4)+'" class="jm-chart-point"/><circle cx="'+p.x+'" cy="'+p.y+'" r="14" class="jm-chart-hit" data-chart-month="'+esc(p.label)+'" data-chart-count="'+p.count+'" tabindex="0" role="img" aria-label="'+esc(p.label)+': '+p.count+' '+(p.count===1?'lead':'leads')+'"><title>'+esc(p.label)+': '+p.count+' '+(p.count===1?'lead':'leads')+'</title></circle><text x="'+p.x+'" y="160" text-anchor="middle" class="jm-chart-month">'+esc(p.label)+'</text>').join('')+
-    '</svg><div class="jm-chart-tooltip" role="status" aria-live="polite" hidden></div><div class="jm-chart-foot"><span>Leads cadastrados por mês</span><b>'+monthBuckets[5].count+' no mês atual</b></div>';
-
-  const props=[...state.imoveis].filter(i=>i.status!=="Vendido").slice(0,3);
-  const propsHtml=props.length?props.map(i=>{
-    const photos=galeriaImoveisCache[String(i.id)]||[],photo=photos[0]&&photos[0].url;
-    const media=photo?'<img src="'+esc(photo)+'" alt="'+esc(i.titulo||'Imóvel')+'" loading="lazy">':'<div class="jm-property-placeholder">'+icon('home')+'<span>Imagem não cadastrada</span></div>';
-    return '<button type="button" class="jm-property-card" data-edit-imovel="'+esc(i.id)+'"><span class="jm-property-media">'+media+'</span><span class="jm-property-name">'+esc(i.titulo||'Imóvel sem título')+'</span><strong>'+fmt0(i.valor)+'</strong><span class="jm-property-location">'+esc([i.bairro,i.cidade].filter(Boolean).join(' · ')||'Detalhes do imóvel')+'</span></button>';
-  }).join(''):'<div class="jm-property-empty">Nenhum imóvel disponível para destaque. Cadastre um imóvel para exibi-lo aqui.</div>';
-
-  let h='<section class="jm-dashboard-hero"><div class="jm-hero-copy"><span class="jm-hero-eyebrow">CARTEIRA JM · CRM IMOBILIÁRIO</span><h1>'+sauda+', <em>'+esc(eu())+'</em>!</h1><p>Aqui está o panorama do seu negócio imobiliário hoje.</p></div><div class="jm-hero-period">'+periodoSeg()+'</div></section>';
-  h+='<div class="jm-dashboard-layout"><div class="jm-dashboard-main">';
-  h+='<div class="jm-stat-grid">'+
-    stat('users','Leads ativos',active.length,'Na carteira atual')+
-    stat('calendar','Visitas realizadas',m.visitou,'No período selecionado')+
-    stat('handshake','Propostas enviadas',proposalCount,'Em negociação')+
-    stat('chart','VGV em negociação',fmt0(vgv),'Imóveis vinculados a leads ativos')+
-  '</div>';
-  h+='<div class="jm-analysis-grid"><section class="jm-surface jm-funnel-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">COMERCIAL</span><h2>Funil de vendas</h2></div><span class="jm-panel-filter">Período selecionado</span></div>'+funnel+'</section>'+
-    '<section class="jm-surface jm-trend-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">DESEMPENHO</span><h2>Evolução de leads</h2></div><span class="jm-panel-filter">Mensal</span></div>'+chart+'</section></div>';
-  h+='<div class="jm-operations-grid"><section class="jm-surface jm-agenda-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">ACOMPANHAMENTO</span><h2>Agenda de hoje</h2></div><button class="jm-text-link" type="button" data-jm-go="leads">Ver leads <span>→</span></button></div>';
-  h+=agenda.length?'<div class="jm-agenda-list">'+agenda.map((item,index)=>'<button class="jm-agenda-item" type="button" data-open-lead="'+esc(item.lead.id)+'"><span class="jm-agenda-marker">'+(index+1)+'</span><span class="jm-agenda-time">'+esc(item.time)+'</span><span class="jm-agenda-copy"><b>'+esc(item.type)+' · '+esc(item.lead.nome||'Lead')+'</b><small>'+esc(imovelNome(item.lead.imovelId))+'</small></span><span class="jm-agenda-arrow">›</span></button>').join('')+'</div>':'<div class="jm-agenda-empty"><span>'+icon('calendar')+'</span><b>Nenhum compromisso para hoje</b><small>Os retornos e visitas registrados aparecerão aqui.</small><button type="button" class="btn sm" data-jm-go="leads">Abrir leads</button></div>';
-  h+='</section><section class="jm-surface jm-properties-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">PORTFÓLIO</span><h2>Imóveis em destaque</h2></div><button class="jm-text-link" type="button" data-jm-go="imoveis">Ver todos <span>→</span></button></div><div class="jm-property-grid">'+propsHtml+'</div></section></div>';
-  h+='<section class="jm-performance-strip"><div class="jm-performance-item jm-goal-item"><span class="jm-performance-icon">'+icon('target')+'</span><span class="jm-performance-copy"><small>Meta de vendas · 30 dias</small><b>'+sales30.length+' / '+meta+' vendas</b></span><span class="jm-progress-ring" style="--progress:'+salesProgress+'%"><b>'+salesProgress+'%</b></span></div><div class="jm-performance-item"><span class="jm-performance-icon">'+icon('trophy')+'</span><span class="jm-performance-copy"><small>Vendas no período</small><b>'+fmt0(salesTotal)+'</b></span></div><div class="jm-performance-item"><span class="jm-performance-icon">'+icon('layers')+'</span><span class="jm-performance-copy"><small>Comissão prevista</small><b>'+fmt0(commissionTotal)+'</b></span></div><div class="jm-performance-item"><span class="jm-performance-icon">'+icon('chart')+'</span><span class="jm-performance-copy"><small>Custo por lead</small><b>'+(isFinite(m.cpl)?brl(m.cpl):'—')+'</b></span></div></section>';
-  h+='</div><aside class="jm-dashboard-aside"><section class="jm-ai-card"><div class="jm-ai-card-icon">'+icon('sparkle')+'</div><span class="jm-panel-kicker">INTELIGÊNCIA ARTIFICIAL</span><h2>Estúdio IA</h2><p>Crie anúncios, legendas e abordagens personalizadas para seus imóveis.</p><button type="button" class="jm-ai-cta" data-jm-go="ia_estudio">Gerar com IA <span>→</span></button><div class="jm-ai-wave" aria-hidden="true"></div></section><section class="jm-surface jm-quick-card"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">ATALHOS</span><h2>Ações rápidas</h2></div><span class="jm-quick-bolt">'+icon('bolt')+'</span></div><div class="jm-quick-grid"><button type="button" data-jm-new="leads"><span>'+icon('users')+'</span><b>Novo lead</b></button><button type="button" data-jm-new="imoveis"><span>'+icon('home')+'</span><b>Cadastrar imóvel</b></button><button type="button" data-jm-go="leads"><span>'+icon('calendar')+'</span><b>Ver atendimentos</b></button><button type="button" data-jm-go="ia_estudio"><span>'+icon('sparkle')+'</span><b>Gerar anúncio</b></button></div></section></aside></div>';
+  const agenda=[...agendaMap.values()].sort((a,b)=>a.sort.localeCompare(b.sort)).slice(0,3);
+  const followups=state.leads.filter(l=>ativoOuFrio(l)).map(l=>{
+    const ci=cadInfo(l),due=ci&&!ci.fim?ci.due:l.proximoContato;
+    return {lead:l,due};
+  }).filter(x=>x.due&&x.due>=t).sort((a,b)=>String(a.due).localeCompare(String(b.due))).slice(0,4);
+  const agendaHtml=agenda.length?agenda.map((x,i)=>'<button class="jm-home-agenda-row" type="button" data-open-lead="'+esc(x.lead.id)+'"><i class="jm-home-agenda-mark jm-home-mark-'+(i%2?'orange':'green')+'"></i><b>'+esc(x.time)+'</b><span>'+esc(x.type)+' · '+esc(x.lead.nome||"Lead")+'<small>'+esc(imovelNome(x.lead.imovelId))+'</small></span></button>').join(""):'<div class="jm-home-empty">Nenhum compromisso para hoje.</div>';
+  const followHtml=followups.length?followups.map(x=>'<button class="jm-home-follow-row" type="button" data-open-lead="'+esc(x.lead.id)+'"><span class="jm-home-avatar">'+esc((x.lead.nome||"JM").split(/\s+/).slice(0,2).map(y=>y[0]).join("").toUpperCase())+'</span><span><b>'+esc(x.lead.nome||"Lead")+'</b><small>'+esc(x.lead.proximoPasso||"Retorno programado")+'</small></span><time>'+esc(quando(x.due))+'</time></button>').join(""):'<div class="jm-home-empty">Nenhum follow-up futuro cadastrado.</div>';
+  const propertiesHtml=props.length?props.map(i=>{
+    const p=(galeriaImoveisCache[String(i.id)]||[])[0];
+    return '<button class="jm-home-property" type="button" data-edit-imovel="'+esc(i.id)+'"><span class="jm-home-property-image" '+(p&&p.url?'style="background-image:url(&quot;'+esc(p.url)+'&quot;)"':'')+'></span><b>'+esc(i.titulo||"Imóvel")+'</b><strong>'+fmt0(i.valor)+'</strong><small>'+esc([i.area?i.area+" m²":"",i.quartos?i.quartos+" dorms":"",i.vagas?i.vagas+" vagas":""].filter(Boolean).join(" · ")||[i.bairro,i.cidade].filter(Boolean).join(" · "))+'</small></button>';
+  }).join(""):'<div class="jm-home-empty">Nenhum imóvel disponível para destaque.</div>';
+  let h='<section class="jm-home-welcome"><div><span>CARTEIRA JM · CRM IMOBILIÁRIO</span><h1>'+sauda+', <b>'+esc(eu())+'</b></h1><p>Aqui está o panorama da sua carteira imobiliária.</p></div><span class="jm-home-date">'+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})+'</span></section>';
+  h+='<section class="jm-home-topgrid"><div class="jm-home-feature">'+propertyHero+'</div><div class="jm-home-statgrid">'+statHtml+'</div></section>';
+  h+='<section class="jm-home-midgrid"><article class="jm-home-card jm-home-trend"><header><h2>Evolução do VGV</h2><span>Últimos 6 meses</span></header><strong class="jm-home-bigvalue">'+fmt0(salesTotal)+'</strong><small>Vendas registradas no período selecionado</small>'+chartHtml+'</article>';
+  h+='<article class="jm-home-card jm-home-pipeline"><header><h2>Pipeline de Vendas</h2><span>'+active.length+' leads ativos</span></header><div class="jm-home-stages">'+funnelHtml+'</div><div class="jm-home-pipeline-foot"><span><b>'+((active.length)?Math.round((state.leads.filter(l=>l.etapa==="fechado").length/Math.max(1,state.leads.length))*100):0)+'%</b><small>Conversão da carteira</small></span><span><b>'+fmt0(ticket)+'</b><small>Ticket médio no mês</small></span></div></article>';
+  h+='<article class="jm-home-card jm-home-agenda"><header><h2>Agenda de Hoje</h2><button type="button" data-jm-go="agenda">Ver agenda →</button></header><div>'+agendaHtml+'</div></article></section>';
+  h+='<section class="jm-home-bottomgrid"><article class="jm-home-card jm-home-properties"><header><h2>Imóveis em Destaque</h2><button type="button" data-jm-go="imoveis">Ver carteira →</button></header><div class="jm-home-property-grid">'+propertiesHtml+'</div></article><article class="jm-home-card jm-home-follow"><header><h2>Próximos Follow-ups</h2><button type="button" data-jm-go="leads">Ver todos →</button></header><div>'+followHtml+'</div></article></section>';
   return h;
 }
-
 function ativoOuFrio(l){return l.etapa!=="fechado"&&!(l.etapa==="perdido"&&!l.cadencia)}
 
 function filtrarLeads(){
