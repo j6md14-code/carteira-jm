@@ -157,3 +157,24 @@ A leitura do código permite mapear módulos, componentes, navegação e comport
 - A `main` não foi modificada.
 - Nenhuma alteração foi aplicada ao Supabase ou a dados de produção.
 - Esta continuação permanece uma análise estática do código; não equivale a teste funcional em navegador.
+
+
+## 10. Navegação móvel, temas e experiência responsiva
+
+A inspeção adicional do código identificou uma segunda camada de navegação específica para dispositivos móveis:
+
+- A barra inferior fixa apresenta quatro atalhos principais: Dashboard, Leads, Imóveis e WhatsApp.
+- Um botão “Mais” abre um drawer com as demais telas, incluindo Configurações.
+- Os botões originais da navegação são reaproveitados; a camada móvel move elementos existentes para uma estrutura própria e mantém seus listeners.
+- O estado ativo da barra inferior é sincronizado por observadores de mutação do DOM.
+- O layout móvel é ativado por media query de até 760 px ou pelo parâmetro `app=1`.
+
+Implicações para a Etapa 2:
+1. O redesenho deve validar a experiência completa dentro do drawer, e não apenas os quatro atalhos da barra inferior.
+2. Toda tela precisa permanecer acessível em celular, inclusive Clientes, Conversas IA, Scripts, Vendas, Campanhas/Gastos, Estúdio IA, Agenda, Relatórios e Configurações.
+3. A troca de módulo deve preservar os estados de formulários, modais e conversas quando isso for esperado pelo fluxo; a renderização atual substitui o conteúdo de `#app`, então isso exige teste por módulo.
+4. A navegação móvel e a desktop são estruturas diferentes sobre os mesmos controles. Uma alteração em IDs, classes ou posição dos botões pode afetar a outra.
+
+O código também mantém a preferência de tema claro/escuro em `localStorage`, com tema escuro como padrão, e guarda separadamente a preferência de recolher/expandir a navegação lateral. Essas preferências são locais ao navegador, não configurações sincronizadas na conta.
+
+**Limite:** a leitura estática confirma a estrutura e as regras responsivas implementadas, mas não comprova o resultado visual em larguras reais, orientação, teclado virtual ou dispositivos físicos. Esses testes continuam pendentes.
