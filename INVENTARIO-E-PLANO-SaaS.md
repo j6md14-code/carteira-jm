@@ -14,6 +14,11 @@ A estrutura atual foi criada para uma carteira principal compartilhada com equip
 
 ## 2. Inventário observado
 
+### Projeto e região
+- O projeto está ativo e saudável, usando PostgreSQL 17, na região `us-west-2` (Oregon, Estados Unidos).
+- Isso deve entrar na análise de latência para usuários no Brasil e na avaliação de transferência internacional de dados pessoais/LGPD. Não é recomendável migrar de região sem estudar impacto, backups, integrações e custos.
+- A ferramenta de inspeção não expôs o plano comercial contratado nem a configuração de retenção de backups; portanto, não foi possível afirmar se o projeto tem backup diário baixável ou PITR habilitado.
+
 ### Tabelas de negócio no schema public
 - `registros`: dados do CRM organizados pelo campo `colecao`, com `user_id` e identificador do registro. As coleções incluem leads, imóveis, gastos, vendas e configurações.
 - `equipe`: relacionamento entre usuário proprietário e membro.
@@ -83,7 +88,7 @@ A restauração:
 
 Logo, é uma ferramenta de importação/mesclagem de dados principais, não um backup integral e nem uma restauração exata. A data registrada na tela não comprova que o arquivo foi guardado ou restaurado com sucesso.
 
-**Limitação operacional desta sessão:** as ferramentas conectadas permitem inspecionar banco, funções, metadados e código, mas não disponibilizam uma operação de exportação/restore integral do PostgreSQL + Storage. Não foi possível produzir nem testar um dump restaurável por esta interface. Antes de migrar, será necessário gerar o backup pelo mecanismo suportado do Supabase (backup gerenciado/PITR conforme plano, e exportação de Storage) e fazer prova de restauração em destino controlado. Isso não significa criar um ambiente de homologação permanente; é uma verificação pontual de recuperação, sem mexer na base atual.
+**Limitação operacional desta sessão:** as ferramentas conectadas permitem inspecionar banco, funções, metadados e código, mas não disponibilizam uma operação de exportação/restore integral do PostgreSQL + Storage. Não foi possível produzir nem testar um dump restaurável por esta interface. Antes de migrar, será necessário gerar o backup pelo mecanismo suportado do Supabase (backup gerenciado/PITR conforme plano, e exportação de Storage) e fazer prova de restauração em destino controlado. Isso não significa manter um ambiente de homologação permanente. É uma cópia temporária para validar a recuperação, separada da base atual e removível após a conferência.
 
 ## 6. Arquitetura-alvo proposta
 
@@ -153,7 +158,14 @@ Tokens Meta, WhatsApp, IA e demais credenciais devem ser vinculados à organiza�
 5. Backup e recuperação ensaiados, monitoramento, suporte e documentação.
 6. Revisão de LGPD, termos, privacidade, retenção e direitos do titular.
 
-## 8. O que foi efetivamente alterado até agora
+## 8. Referências oficiais consultadas
+- Supabase — Database Backups: https://supabase.com/docs/guides/platform/backups
+- Supabase — Restore to a new project: https://supabase.com/docs/guides/platform/clone-project
+- Supabase — Storage: https://supabase.com/docs/guides/storage
+
+As orientações oficiais confirmam que backups do banco não incluem os objetos do Storage. A clonagem/restauração para novo projeto também exige reconfiguração manual de Storage, Edge Functions, Auth, Realtime, extensões e configurações.
+
+## 9. O que foi efetivamente alterado até agora
 
 Na branch de trabalho, não na `main`:
 - `supabase-setup.sql`: corrigida a lista de coleções permitidas para contemplar vendas e incluída validação de coleções inesperadas antes de recriar a constraint.
@@ -163,7 +175,7 @@ Na branch de trabalho, não na `main`:
 
 Nenhuma alteração foi aplicada ao banco de produção, nenhuma Edge Function foi publicada e nenhum dado foi criado, atualizado ou removido durante esta etapa.
 
-## 9. O que ainda não pode ser considerado concluído
+## 10. O que ainda não pode ser considerado concluído
 
 - Backup integral e restauração comprovada.
 - Migração multi-tenant.
@@ -173,7 +185,7 @@ Nenhuma alteração foi aplicada ao banco de produção, nenhuma Edge Function f
 - Auditoria jurídica/operacional de LGPD e termos.
 - Revisão de segurança independente antes da abertura comercial.
 
-## 10. Critério de conclusão
+## 11. Critério de conclusão
 
 A Carteira JM só deverá ser considerada pronta para vender quando dois tenants de teste comprovarem isolamento total, incluindo dados, arquivos, mensagens, integrações e IA; quando todos os módulos existentes passarem por regressão; quando backup e restauração forem comprovados; e quando cobrança e limites forem aplicados no backend.
 
