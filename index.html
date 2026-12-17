@@ -2356,7 +2356,7 @@ html[data-theme="dark"] .jm-top-new{display:none}
 @media(max-width:760px){.jm-top-new{display:none!important}}
 </style>
 <script id="jm-dashboard-top-action-bind">
-document.getElementById("jmTopNew")?.addEventListener("click",()=>document.getElementById("fab")?.click());
+document.addEventListener("DOMContentLoaded",()=>document.getElementById("jmTopNew")?.addEventListener("click",()=>document.getElementById("fab")?.click()));
 </script>
 </head>
 <body>
