@@ -3374,24 +3374,23 @@ function vPainel(){
     return '<button type="button" class="jm-property-card" data-edit-imovel="'+esc(i.id)+'"><span class="jm-property-media">'+media+'</span><span class="jm-property-name">'+esc(i.titulo||'Imóvel sem título')+'</span><strong>'+fmt0(i.valor)+'</strong><span class="jm-property-location">'+esc([i.bairro,i.cidade].filter(Boolean).join(' · ')||'Detalhes do imóvel')+'</span></button>';
   }).join(''):'<div class="jm-property-empty">Nenhum imóvel disponível para destaque. Cadastre um imóvel para exibi-lo aqui.</div>';
 
-  let h='<section class="jm-dashboard-hero"><div class="jm-hero-copy"><span class="jm-hero-eyebrow">CARTEIRA JM · CRM IMOBILIÁRIO</span><h1>'+sauda+', <em>'+esc(eu())+'</em>!</h1><p>Aqui está o panorama do seu negócio imobiliário hoje.</p></div><div class="jm-hero-period">'+periodoSeg()+'</div></section>';
-  h+='<div class="jm-dashboard-layout"><div class="jm-dashboard-main">';
-  h+='<div class="jm-stat-grid">'+
-    stat('users','Leads ativos',active.length,'Na carteira atual')+
-    stat('calendar','Visitas realizadas',m.visitou,'No período selecionado')+
-    stat('handshake','Propostas enviadas',proposalCount,'Em negociação')+
-    stat('chart','VGV em negociação',fmt0(vgv),'Imóveis vinculados a leads ativos')+
-  '</div>';
-  h+='<div class="jm-analysis-grid"><section class="jm-surface jm-funnel-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">COMERCIAL</span><h2>Funil de vendas</h2></div><span class="jm-panel-filter">Período selecionado</span></div>'+funnel+'</section>'+
-    '<section class="jm-surface jm-trend-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">DESEMPENHO</span><h2>Evolução de leads</h2></div><span class="jm-panel-filter">Mensal</span></div>'+chart+'</section></div>';
-  h+='<div class="jm-operations-grid"><section class="jm-surface jm-agenda-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">ACOMPANHAMENTO</span><h2>Agenda de hoje</h2></div><button class="jm-text-link" type="button" data-jm-go="leads">Ver leads <span>→</span></button></div>';
-  h+=agenda.length?'<div class="jm-agenda-list">'+agenda.map((item,index)=>'<button class="jm-agenda-item" type="button" data-open-lead="'+esc(item.lead.id)+'"><span class="jm-agenda-marker">'+(index+1)+'</span><span class="jm-agenda-time">'+esc(item.time)+'</span><span class="jm-agenda-copy"><b>'+esc(item.type)+' · '+esc(item.lead.nome||'Lead')+'</b><small>'+esc(imovelNome(item.lead.imovelId))+'</small></span><span class="jm-agenda-arrow">›</span></button>').join('')+'</div>':'<div class="jm-agenda-empty"><span>'+icon('calendar')+'</span><b>Nenhum compromisso para hoje</b><small>Os retornos e visitas registrados aparecerão aqui.</small><button type="button" class="btn sm" data-jm-go="leads">Abrir leads</button></div>';
-  h+='</section><section class="jm-surface jm-properties-panel"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">PORTFÓLIO</span><h2>Imóveis em destaque</h2></div><button class="jm-text-link" type="button" data-jm-go="imoveis">Ver todos <span>→</span></button></div><div class="jm-property-grid">'+propsHtml+'</div></section></div>';
-  h+='<section class="jm-performance-strip"><div class="jm-performance-item jm-goal-item"><span class="jm-performance-icon">'+icon('target')+'</span><span class="jm-performance-copy"><small>Meta de vendas · 30 dias</small><b>'+sales30.length+' / '+meta+' vendas</b></span><span class="jm-progress-ring" style="--progress:'+salesProgress+'%"><b>'+salesProgress+'%</b></span></div><div class="jm-performance-item"><span class="jm-performance-icon">'+icon('trophy')+'</span><span class="jm-performance-copy"><small>Vendas no período</small><b>'+fmt0(salesTotal)+'</b></span></div><div class="jm-performance-item"><span class="jm-performance-icon">'+icon('layers')+'</span><span class="jm-performance-copy"><small>Comissão prevista</small><b>'+fmt0(commissionTotal)+'</b></span></div><div class="jm-performance-item"><span class="jm-performance-icon">'+icon('chart')+'</span><span class="jm-performance-copy"><small>Custo por lead</small><b>'+(isFinite(m.cpl)?brl(m.cpl):'—')+'</b></span></div></section>';
-  h+='</div><aside class="jm-dashboard-aside"><section class="jm-ai-card"><div class="jm-ai-card-icon">'+icon('sparkle')+'</div><span class="jm-panel-kicker">INTELIGÊNCIA ARTIFICIAL</span><h2>Estúdio IA</h2><p>Crie anúncios, legendas e abordagens personalizadas para seus imóveis.</p><button type="button" class="jm-ai-cta" data-jm-go="ia_estudio">Gerar com IA <span>→</span></button><div class="jm-ai-wave" aria-hidden="true"></div></section><section class="jm-surface jm-quick-card"><div class="jm-panel-heading"><div><span class="jm-panel-kicker">ATALHOS</span><h2>Ações rápidas</h2></div><span class="jm-quick-bolt">'+icon('bolt')+'</span></div><div class="jm-quick-grid"><button type="button" data-jm-new="leads"><span>'+icon('users')+'</span><b>Novo lead</b></button><button type="button" data-jm-new="imoveis"><span>'+icon('home')+'</span><b>Cadastrar imóvel</b></button><button type="button" data-jm-go="leads"><span>'+icon('calendar')+'</span><b>Ver atendimentos</b></button><button type="button" data-jm-go="ia_estudio"><span>'+icon('sparkle')+'</span><b>Gerar anúncio</b></button></div></section></aside></div>';
+  const featured=props[0]||null;
+  const featuredPhoto=featured?(galeriaImoveisCache[String(featured.id)]||[])[0]?.url:null;
+  const featuredMedia=featuredPhoto?'<img src="'+esc(featuredPhoto)+'" alt="'+esc(featured.titulo||'Imóvel em destaque')+'">':'<div class="jm-ref-feature-placeholder">'+icon('home')+'<span>Imóvel em destaque</span></div>';
+  const featuredPrice=featured?fmt0(featured.valor):'Cadastre seu imóvel';
+  const featuredDetails=featured?[featured.quartos?featured.quartos+' quartos':null,featured.banheiros?featured.banheiros+' banheiros':null,featured.area?featured.area+' m²':null].filter(Boolean).join(' · '):'Seu portfólio começa aqui';
+  const statRef=(ico,label,value,detail)=>'<article class="jm-ref-stat"><span class="jm-ref-stat-icon">'+icon(ico)+'</span><div><small>'+esc(label)+'</small><strong>'+esc(String(value))+'</strong><em>'+esc(detail)+'</em></div></article>';
+  const agendaRef=agenda.length?agenda.slice(0,3).map((item,index)=>'<button type="button" class="jm-ref-agenda-item" data-open-lead="'+esc(item.lead.id)+'"><span class="jm-ref-time">'+esc(item.time)+'</span><span><b>'+esc(item.lead.nome||'Lead')+'</b><small>'+esc(item.type)+' · '+esc(imovelNome(item.lead.imovelId))+'</small></span><i>›</i></button>').join(''):'<div class="jm-ref-empty">Nenhum compromisso para hoje.</div>';
+  const propertyRef=props.slice(0,3).map(i=>{const ph=(galeriaImoveisCache[String(i.id)]||[])[0]?.url;return '<button type="button" class="jm-ref-property" data-edit-imovel="'+esc(i.id)+'">'+(ph?'<img src="'+esc(ph)+'" alt="'+esc(i.titulo||'Imóvel')+'">':'<span class="jm-ref-property-placeholder">'+icon('home')+'</span>')+'<span><b>'+esc(i.titulo||'Imóvel sem título')+'</b><strong>'+fmt0(i.valor)+'</strong><small>'+esc([i.bairro,i.cidade].filter(Boolean).join(' · '))+'</small></span></button>';}).join('')||'<div class="jm-ref-empty">Nenhum imóvel cadastrado para destaque.</div>';
+  const funnelRef=stageCounts.map((x,i)=>'<button type="button" class="jm-ref-stage" data-jm-go="leads"><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></button>').join('');
+  let h='<div class="jm-ref-dashboard">';
+  h+='<section class="jm-ref-welcome"><div><span class="jm-ref-eyebrow">CARTEIRA JM · CRM IMOBILIÁRIO</span><h1>'+sauda+', <em>'+esc(eu())+'</em>!</h1><p>Aqui está o panorama da sua carteira imobiliária.</p></div><span class="jm-ref-date">'+periodoSeg()+'</span></section>';
+  h+='<section class="jm-ref-top-grid"><div class="jm-ref-feature"><div class="jm-ref-feature-photo">'+featuredMedia+'<span class="jm-ref-feature-label">IMÓVEL EM DESTAQUE</span></div><div class="jm-ref-feature-info"><small>OPORTUNIDADE DO PORTFÓLIO</small><strong>'+esc(featuredPrice)+'</strong><span>'+esc(featured?.titulo||'Adicione um imóvel ao seu portfólio')+'</span><p>'+esc(featuredDetails||'Consulte os detalhes no cadastro do imóvel.')+'</p>'+(featured?'<button type="button" data-edit-imovel="'+esc(featured.id)+'">Ver imóvel <b>→</b></button>':'<button type="button" data-jm-new="imoveis">Cadastrar imóvel <b>→</b></button>')+'</div></div><div class="jm-ref-stats">'+statRef('users','Leads ativos',active.length,'Na carteira atual')+statRef('calendar','Visitas realizadas',m.visitou,'No período selecionado')+statRef('handshake','Propostas enviadas',proposalCount,'Em negociação')+statRef('chart','VGV em negociação',fmt0(vgv),'Oportunidades ativas')+'</div></section>';
+  h+='<section class="jm-ref-middle"><article class="jm-ref-panel"><header><div><small>COMERCIAL</small><h2>Funil de vendas</h2></div><span>PERÍODO ATUAL</span></header><div class="jm-ref-funnel">'+funnelRef+'</div><div class="jm-ref-panel-foot"><b>'+active.length+' leads ativos</b><span>Acompanhe cada etapa da negociação</span></div></article><article class="jm-ref-panel jm-ref-trend"><header><div><small>DESEMPENHO</small><h2>Evolução de leads</h2></div><span>ÚLTIMOS 6 MESES</span></header>'+chart+'</article><article class="jm-ref-panel jm-ref-goal"><header><div><small>RESULTADOS</small><h2>Meta de vendas</h2></div><span>30 DIAS</span></header><div class="jm-ref-goal-value">'+salesProgress+'<small>%</small></div><div class="jm-ref-goal-track"><span style="width:'+salesProgress+'%"></span></div><b>'+sales30.length+' de '+meta+' vendas</b><p>Vendas realizadas nos últimos 30 dias.</p></article></section>';
+  h+='<section class="jm-ref-bottom"><article class="jm-ref-panel jm-ref-agenda"><header><div><small>ACOMPANHAMENTO</small><h2>Agenda de hoje</h2></div><button type="button" data-jm-go="leads">Ver leads →</button></header>'+agendaRef+'</article><article class="jm-ref-panel jm-ref-properties"><header><div><small>PORTFÓLIO</small><h2>Imóveis em destaque</h2></div><button type="button" data-jm-go="imoveis">Ver todos →</button></header><div class="jm-ref-property-list">'+propertyRef+'</div></article><article class="jm-ref-panel jm-ref-ai"><span class="jm-ref-ai-icon">'+icon('sparkle')+'</span><small>INTELIGÊNCIA ARTIFICIAL</small><h2>Estúdio IA</h2><p>Crie anúncios, legendas e abordagens personalizadas para seus imóveis.</p><button type="button" data-jm-go="ia_estudio">Gerar com IA →</button></article></section>';
+  h+='<section class="jm-ref-performance"><div><small>VENDAS NO PERÍODO</small><b>'+fmt0(salesTotal)+'</b></div><div><small>COMISSÃO PREVISTA</small><b>'+fmt0(commissionTotal)+'</b></div><div><small>CUSTO POR LEAD</small><b>'+(isFinite(m.cpl)?brl(m.cpl):'—')+'</b></div><div><small>ATALHOS</small><span><button type="button" data-jm-new="leads">+ Novo lead</button><button type="button" data-jm-new="imoveis">+ Imóvel</button></span></div></section></div>';
   return h;
 }
-
 function ativoOuFrio(l){return l.etapa!=="fechado"&&!(l.etapa==="perdido"&&!l.cadencia)}
 
 function filtrarLeads(){
@@ -7123,6 +7122,81 @@ html[data-theme="light"] #jmMobileDrawer nav.tabs .jm-nav-label{color:#75664f!im
     flex:0 0 auto!important;
   }
 }
+
+/* Dashboard de referência v26 — estilos isolados para não interferir nas demais páginas do CRM */
+.jm-ref-dashboard{color:#f8f3e6;padding:10px 0 30px;max-width:1600px;margin:0 auto;font-family:Arial,"Segoe UI",sans-serif}
+.jm-ref-dashboard *{box-sizing:border-box}
+.jm-ref-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:10px 0 22px}
+.jm-ref-eyebrow,.jm-ref-panel header small,.jm-ref-ai>small{display:block;color:#e6bf7d;font-size:10px;font-weight:800;letter-spacing:1.8px}
+.jm-ref-welcome h1{font-size:34px;line-height:1.12;margin:7px 0 5px;font-weight:850;letter-spacing:-.8px}
+.jm-ref-welcome h1 em{font-style:normal;color:#f1c47c}
+.jm-ref-welcome p{margin:0;color:#eee8dc;font-size:14px}
+.jm-ref-date{border:1px solid #ffffff55;border-radius:28px;padding:11px 16px;background:#ffffff12;font-size:12px;white-space:nowrap}
+.jm-ref-top-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:13px;margin-bottom:14px}
+.jm-ref-feature{display:grid;grid-template-columns:1.65fr 1fr;min-height:220px;border-radius:21px;overflow:hidden;box-shadow:0 8px 24px #001b1633}
+.jm-ref-feature-photo{position:relative;min-height:220px;background:#183c2e}
+.jm-ref-feature-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.jm-ref-feature-photo:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#00170f99);pointer-events:none}
+.jm-ref-feature-label{position:absolute;z-index:2;top:14px;left:14px;padding:8px 12px;border-radius:20px;background:linear-gradient(100deg,#d9843b,#a95421);font-size:9px;font-weight:800;letter-spacing:.7px}
+.jm-ref-feature-placeholder{height:100%;min-height:220px;display:grid;place-content:center;justify-items:center;gap:8px;color:#e7d4b4}
+.jm-ref-feature-placeholder svg{width:42px;height:42px}
+.jm-ref-feature-info{background:linear-gradient(130deg,#fff9ec,#f0e4cd);color:#171b16;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.jm-ref-feature-info small{font-size:9px;color:#8d552b;font-weight:800;letter-spacing:1px}
+.jm-ref-feature-info>strong{font-size:25px;font-weight:900}
+.jm-ref-feature-info>span{font-size:13px;font-weight:800}
+.jm-ref-feature-info p{font-size:11px;color:#68665d;margin:0}
+.jm-ref-feature-info button,.jm-ref-ai button{border:0;border-radius:11px;padding:10px 13px;background:linear-gradient(100deg,#07543a,#06432f);color:#fff;font-weight:800;cursor:pointer;align-self:flex-start;margin-top:4px;font-size:11px}
+.jm-ref-stats{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.jm-ref-stat{border-radius:19px;background:linear-gradient(135deg,#fff9ed,#f1e6d2);color:#151a16;padding:13px;display:flex;align-items:center;gap:11px;min-width:0;box-shadow:0 7px 22px #001b1625}
+.jm-ref-stat-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#f5e8cf;color:#a85a2b;display:grid;place-items:center}
+.jm-ref-stat-icon svg{width:22px;height:22px}
+.jm-ref-stat div{min-width:0}.jm-ref-stat small{display:block;font-size:10px;color:#4b4b42}.jm-ref-stat strong{display:block;font-size:23px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jm-ref-stat em{display:block;font-style:normal;font-size:9px;color:#17603f;margin-top:3px}
+.jm-ref-middle{display:grid;grid-template-columns:1.22fr 1.28fr .92fr;gap:12px;margin-bottom:13px}
+.jm-ref-panel{min-width:0;border-radius:19px;background:linear-gradient(135deg,#fffaf0,#f1e7d5);color:#141a16;padding:16px;box-shadow:0 7px 22px #001b1625}
+.jm-ref-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.jm-ref-panel header h2{font-size:15px;margin:4px 0 0;font-weight:850}
+.jm-ref-panel header>span{font-size:8px;letter-spacing:.7px;color:#777;white-space:nowrap}
+.jm-ref-funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:19px 0}
+.jm-ref-stage{border:0;min-width:0;background:#e9dfca;color:#17231b;padding:11px 3px;border-radius:5px;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,10% 50%);cursor:pointer}
+.jm-ref-stage:first-child{clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%)}
+.jm-ref-stage:last-child{background:#07543a;color:white}
+.jm-ref-stage span{display:block;font-size:8px;font-weight:700;white-space:normal;line-height:1.2}
+.jm-ref-stage b{display:block;font-size:18px;margin-top:5px}
+.jm-ref-panel-foot{border-top:1px solid #e2d7c4;padding-top:10px;display:flex;flex-direction:column;gap:3px;font-size:10px}
+.jm-ref-panel-foot span{color:#777}
+.jm-ref-trend .jm-leads-chart{width:100%;height:120px;display:block}
+.jm-ref-trend .jm-chart-foot{display:flex;justify-content:space-between;gap:5px;font-size:9px;color:#777}
+.jm-ref-trend .jm-chart-foot b{color:#17603f}
+.jm-ref-goal-value{font-size:42px;font-weight:900;color:#07543a;line-height:1.1;margin:15px 0 10px}
+.jm-ref-goal-value small{font-size:18px}
+.jm-ref-goal-track{height:10px;border-radius:20px;background:#e5dac5;overflow:hidden;margin-bottom:10px}
+.jm-ref-goal-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#c76c31,#e9bb65)}
+.jm-ref-goal>b{font-size:11px}.jm-ref-goal p{font-size:10px;color:#777;margin:5px 0}
+.jm-ref-bottom{display:grid;grid-template-columns:1.05fr 1.5fr .8fr;gap:12px;margin-bottom:13px}
+.jm-ref-agenda-item{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 12px;gap:9px;align-items:center;padding:10px 0;border:0;border-bottom:1px solid #e6dccb;background:transparent;text-align:left;cursor:pointer;color:#171b16}
+.jm-ref-agenda-item:last-child{border-bottom:0}.jm-ref-time{padding:9px 5px;border-radius:10px;background:#f5e5c9;color:#a85a2b;font-size:10px;font-weight:800;text-align:center}
+.jm-ref-agenda-item b,.jm-ref-agenda-item small{display:block}.jm-ref-agenda-item b{font-size:11px}.jm-ref-agenda-item small{font-size:9px;color:#777;margin-top:3px}.jm-ref-agenda-item i{font-style:normal;font-size:19px;color:#a85a2b}
+.jm-ref-bottom header button{border:0;background:none;color:#8c4b22;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.jm-ref-property-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.jm-ref-property{border:1px solid #e6dccb;border-radius:12px;overflow:hidden;background:#fffaf0;cursor:pointer;text-align:left;color:#151915;padding:0;min-width:0}
+.jm-ref-property img,.jm-ref-property-placeholder{width:100%;height:75px;object-fit:cover;display:grid;place-items:center;background:#e9dfca;color:#94602e}
+.jm-ref-property-placeholder svg{width:25px;height:25px}
+.jm-ref-property>span:last-child{display:block;padding:7px}
+.jm-ref-property b,.jm-ref-property strong,.jm-ref-property small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jm-ref-property b{font-size:9px}.jm-ref-property strong{font-size:12px;margin:3px 0}.jm-ref-property small{font-size:8px;color:#777}
+.jm-ref-ai{background:linear-gradient(145deg,#fff1d9,#e6c38f);position:relative;overflow:hidden}
+.jm-ref-ai-icon{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#fff8e8;color:#9c5a28;margin-bottom:12px}
+.jm-ref-ai-icon svg{width:21px;height:21px}.jm-ref-ai>small{color:#8e5429;font-size:8px}
+.jm-ref-ai h2{font-size:19px;margin:7px 0}.jm-ref-ai p{font-size:10px;line-height:1.5;color:#5f4a35}
+.jm-ref-performance{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #ffffff35;border-radius:16px;background:#ffffff12;overflow:hidden}
+.jm-ref-performance>div{padding:13px 16px;border-right:1px solid #ffffff2a;display:flex;flex-direction:column;gap:5px;min-width:0}
+.jm-ref-performance>div:last-child{border:0}.jm-ref-performance small{font-size:8px;letter-spacing:1px;color:#e4c48f}.jm-ref-performance b{font-size:15px;color:#fff}
+.jm-ref-performance span{display:flex;gap:8px;flex-wrap:wrap}.jm-ref-performance button{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:8px;padding:5px 8px;font-size:9px;cursor:pointer}
+.jm-ref-empty{font-size:11px;color:#777;padding:20px 4px}
+@media(max-width:1200px){.jm-ref-top-grid{grid-template-columns:1fr}.jm-ref-middle{grid-template-columns:1fr 1fr}.jm-ref-goal{grid-column:1/-1}.jm-ref-bottom{grid-template-columns:1fr 1fr}.jm-ref-ai{grid-column:1/-1}}
+@media(max-width:760px){.jm-ref-dashboard{padding-top:6px}.jm-ref-welcome{display:block;margin:12px 0 16px}.jm-ref-welcome h1{font-size:27px}.jm-ref-date{display:inline-block;margin-top:11px}.jm-ref-feature{grid-template-columns:1.05fr .95fr;min-height:175px}.jm-ref-feature-photo,.jm-ref-feature-placeholder{min-height:175px}.jm-ref-feature-info{padding:11px}.jm-ref-feature-info>strong{font-size:19px}.jm-ref-stats{gap:7px}.jm-ref-stat{padding:10px;gap:7px}.jm-ref-stat-icon{width:34px;height:34px;flex-basis:34px}.jm-ref-stat strong{font-size:17px}.jm-ref-middle,.jm-ref-bottom{grid-template-columns:1fr}.jm-ref-goal,.jm-ref-ai{grid-column:auto}.jm-ref-property-list{grid-template-columns:repeat(3,minmax(0,1fr))}.jm-ref-performance{grid-template-columns:1fr 1fr}.jm-ref-performance>div:nth-child(2){border-right:0}.jm-ref-performance>div:nth-child(-n+2){border-bottom:1px solid #ffffff2a}}
+@media(max-width:430px){.jm-ref-feature{grid-template-columns:1fr}.jm-ref-feature-photo{min-height:150px}.jm-ref-feature-info{padding:13px}.jm-ref-stat strong{font-size:15px}.jm-ref-stat-icon{width:30px;height:30px;flex-basis:30px}.jm-ref-funnel{gap:1px}.jm-ref-stage span{font-size:7px}.jm-ref-stage b{font-size:15px}.jm-ref-property-list{grid-template-columns:1fr}.jm-ref-property{display:grid;grid-template-columns:92px 1fr}.jm-ref-property img,.jm-ref-property-placeholder{height:100%;min-height:75px}}
+
 </style>
 </body>
 </html>
